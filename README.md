@@ -114,7 +114,7 @@ Use responsibly and only on devices you own or are authorized to modify.
 #### ❤️ Credits & Support
 
 Project: EROFS-HideAss <br>
-Developer: NoobieThingZ.org
+Developers: [NoobieThingZ.org](https://t.me/Bootloopzz)
 
 ⭐ If you find this project useful, consider giving the repository a Star!
 
