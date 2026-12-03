@@ -1,0 +1,7 @@
+id=EROFS-HideAss
+name=EROFS-HideAss
+version=v1.1.0
+versionCode=110
+author=NoobieThingZ
+description=Real-time path hider powered by NoMount and Zygisk/ReZygisk with zero mount leaks.
+updateJson=https://raw.githubusercontent.com/itsmeleju/EROFS-HideAss/main/update.json
