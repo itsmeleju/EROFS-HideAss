@@ -1,10 +1,8 @@
-# =============================
-# EROFS-HideAss :: Target Paths List for bulk list
-# Add 1 file or folder path per line.
-# Note: '#' will be avoid, so dont insert unless its needed.
-# Insert list just below this block ==
-# Example:
+# ==========================================================
+# EROFS-HideAss :: Target Paths List (hide.txt)
+# Add ONE absolute file or folder path per line (no quotes).
+# Managed automatically by WebUI or edit manually & tap Action.
+# Examples:
 # /system/etc/init/cloudy.rc
 # /data/recovery
-# ============================
-
+# ==========================================================

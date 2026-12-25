@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>EROFS-HideAss</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span id="statusDot" class="dot dot-orange" aria-hidden="true"></span>
+        <div>
+          <h1>EROFS-HideAss</h1>
+          <span id="topSubtitle" class="sub">Checking status...</span>
+        </div>
+      </div>
+      <span id="topVer" class="pill">v2.1.1</span>
+    </header>
+
+    <main class="content">
+      <!-- ==================== HOME TAB ==================== -->
+      <section id="tab-home" class="tab-panel active">
+        <div class="card status-card">
+          <div class="row-between">
+            <div class="min0">
+              <div class="label">Module Status</div>
+              <div id="modStateText" class="state-title">Loading...</div>
+            </div>
+            <button class="btn-icon ripple-host" id="btnRefresh" title="Refresh" aria-label="Refresh">
+              <svg id="refreshIcon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+            </button>
+          </div>
+          <p id="modStateDesc" class="muted mt6">Reading NoMount &amp; ReZygisk state...</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card stat">
+            <div class="label">Zygisk Engine</div>
+            <div class="stat-val"><span id="zygDot" class="dot-sm dot-orange"></span><span id="zygState">—</span></div>
+            <div id="zygMeta" class="mini wrap-safe">—</div>
+          </div>
+          <div class="card stat">
+            <div class="label">NoMount VFS</div>
+            <div class="stat-val"><span id="nmDot" class="dot-sm dot-orange"></span><span id="nmState">—</span></div>
+            <div id="nmMeta" class="mini wrap-safe">—</div>
+            <div id="nmModLine" class="mini-pill hidden"></div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card kpi"><div class="kpi-num" id="kpiHide">0</div><div class="mini">Hidden</div></div>
+          <div class="card kpi"><div class="kpi-num" id="kpiOvl">0</div><div class="mini">Overlays</div></div>
+          <div class="card kpi"><div class="kpi-num" id="kpiLeak">0</div><div class="mini">Leaks</div></div>
+        </div>
+
+        <div class="card">
+          <div class="row-between">
+            <div class="min0">
+              <div class="card-title">Backup Vault</div>
+              <div class="mini mono-path" id="vaultPath">/data/adb/EROFS-HideAss/backup_vault</div>
+              <div class="vault-counts mt4">
+                <span class="chip-sm" id="vaultBackupBadge">0 backup</span>
+                <span class="chip-sm" id="vaultStrongBadge">0 strong</span>
+              </div>
+            </div>
+            <button class="btn btn-sec ripple-host" id="btnOpenVault">Open Backup</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row-between mb8">
+            <span class="card-title">Active Paths</span>
+            <span class="mini" id="activeCountMini">0 total</span>
+          </div>
+          <div id="homePathList" class="mini-list">
+            <div class="mini muted">No paths hidden or overlaid yet.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== HIDE & OVERLAY TAB ==================== -->
+      <section id="tab-hide" class="tab-panel">
+        <div class="card">
+          <div class="row-between mb8">
+            <div>
+              <div class="card-title">Hidden Paths</div>
+              <div class="mini">Real-time via NoMount VFS &amp; strong_vault</div>
+            </div>
+            <button class="btn btn-sec btn-sm ripple-host" id="btnSyncHide">Sync Now</button>
+          </div>
+          <div class="input-row mb8">
+            <input id="hidePathInput" type="text" class="input" placeholder="/system/etc/init/cloudy.rc" autocapitalize="off" spellcheck="false">
+            <button class="btn btn-pri ripple-host" id="btnAddHide">Hide</button>
+          </div>
+          <div id="hideList" class="item-list">
+            <div class="mini muted">No hidden paths configured.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row-between mb8">
+            <div>
+              <div class="card-title">File Overlay (EROFS R/O)</div>
+              <div class="mini">Add files &amp; set target path; reboot after Save</div>
+            </div>
+          </div>
+
+          <div class="btn-row mb8">
+            <input id="ovlFilePicker" type="file" multiple hidden>
+            <button class="btn btn-pri ripple-host" id="btnPickFiles">+ Add Files</button>
+            <button class="btn btn-sec ripple-host" id="btnToggleManualPath">By Path</button>
+          </div>
+
+          <div id="manualPathBox" class="manual-box hidden mb8">
+            <input id="manualSrcPath" type="text" class="input full mb6" placeholder="Source file: /sdcard/Download/hosts" autocapitalize="off" spellcheck="false">
+            <div class="input-row">
+              <input id="manualTgtPath" type="text" class="input" placeholder="Target path: /system/etc/hosts" autocapitalize="off" spellcheck="false">
+              <button class="btn btn-sec ripple-host" id="btnStageManual">Stage</button>
+            </div>
+          </div>
+
+          <div id="batchDirBox" class="input-row hidden mb8">
+            <input id="batchBaseDir" type="text" class="input" placeholder="Batch dir: /system/etc" autocapitalize="off" spellcheck="false">
+            <button class="btn btn-sec btn-sm ripple-host" id="btnApplyBatchDir">Fill All</button>
+          </div>
+
+          <div id="stagedQueue" class="staged-list mb8"></div>
+
+          <div id="uploadProgWrap" class="prog-wrap hidden mb8">
+            <div class="prog-track"><div id="uploadProgBar" class="prog-bar"></div></div>
+            <div id="uploadProgLabel" class="mini mt4">Uploading...</div>
+          </div>
+
+          <div class="btn-row mb10">
+            <button class="btn btn-ok ripple-host" id="btnSaveOverlays" disabled>Save &amp; Overlay</button>
+            <button class="btn btn-danger btn-sm ripple-host hidden" id="btnRebootNow">Reboot</button>
+          </div>
+
+          <div class="mini label mb6">Active Overlays</div>
+          <div id="overlayList" class="item-list">
+            <div class="mini muted">No file overlays configured.</div>
+          </div>
+        </div>
+
+        <div class="card console-card">
+          <div class="row-between mb6">
+            <span class="mini label">Output Console</span>
+            <div class="btn-row-tight">
+              <button class="link-btn" id="btnCopyLog">Copy</button>
+              <button class="link-btn" id="btnClearLog">Clear</button>
+            </div>
+          </div>
+          <pre id="consoleOut" class="console">[READY] EROFS-HideAss v2.1.1 WebUI initialized.</pre>
+        </div>
+      </section>
+
+      <!-- ==================== ABOUT TAB ==================== -->
+      <section id="tab-about" class="tab-panel">
+        <div class="card">
+          <div class="about-head">
+            <div class="logo-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5.5 3.8 10.7 8 12 4.2-1.3 8-6.5 8-12V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div>
+              <h2>EROFS-HideAss</h2>
+              <div class="mini">Real-Time Path Hiding Module for Android</div>
+            </div>
+          </div>
+          <p class="tagline mt10">Hide unwanted paths. Protect your original files. Restore everything with ease.</p>
+          <p class="muted mt8">
+            Built for Android devices using <strong>EROFS (Read-Only Filesystem)</strong> and powered by
+            <strong>NoMount VFS + ReZygisk/Zygisk</strong>. Hides and overlays paths without modifying ROM files,
+            rebuilding system images, or reflashing.
+          </p>
+          <div class="badge-row mt10">
+            <span class="chip">KernelSU</span>
+            <span class="chip">Magisk</span>
+            <span class="chip">NoMount v2.4+</span>
+            <span class="chip">ReZygisk</span>
+          </div>
+          <p class="mini mt10">Developed with &hearts; by <strong>NoobieThingZ.org</strong></p>
+        </div>
+
+        <div class="card">
+          <div class="row-between mb8">
+            <div>
+              <div class="card-title">Required Modules &amp; Downloads</div>
+              <div class="mini">Install these for EROFS-HideAss to work actively</div>
+            </div>
+          </div>
+
+          <div class="dep-card mb8">
+            <div class="row-between mb6">
+              <div>
+                <div class="dep-title">NoMount VFS <span id="aboutNmBadge" class="tag tag-warn">Checking</span></div>
+                <div class="mini">Kernel VFS path hiding &amp; mountless overlay (v2.4.0+)</div>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-pri btn-sm ripple-host" data-open-url="https://github.com/maxsteeel/nomount/releases">Download Releases</button>
+              <button class="btn btn-sec btn-sm ripple-host" data-open-url="https://github.com/maxsteeel/nomount">GitHub Repo</button>
+            </div>
+          </div>
+
+          <div class="dep-card mb8">
+            <div class="row-between mb6">
+              <div>
+                <div class="dep-title">ReZygisk <span id="aboutZygBadge" class="tag tag-warn">Checking</span></div>
+                <div class="mini">Recommended Zygisk engine (ZygiskNext / ZygiskSU also work)</div>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-pri btn-sm ripple-host" data-open-url="https://github.com/PerformanC/ReZygisk/releases">Download Releases</button>
+              <button class="btn btn-sec btn-sm ripple-host" data-open-url="https://github.com/PerformanC/ReZygisk">GitHub Repo</button>
+            </div>
+          </div>
+
+          <div class="setup-steps">
+            <div class="mini label mb4">Quick Install Order</div>
+            <ol class="step-ol">
+              <li>Root manager: KernelSU, Magisk, or APatch</li>
+              <li>Flash <strong>ReZygisk</strong> &amp; enable it</li>
+              <li>Flash <strong>NoMount</strong> (v2.4.0+ or built-in kernel driver)</li>
+              <li>Flash <strong>EROFS-HideAss</strong> &amp; reboot once</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <button class="card social-btn ripple-host" id="btnTelegram">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 18.8 19.3c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.2.2-.5.5-1 .5l.3-4.7 8.5-7.7c.4-.3-.1-.5-.6-.2l-10.5 6.6-4.5-1.4c-1-.3-1-1 .2-1.5L20.5 3.1c.8-.3 1.6.2 1.4 1.5Z"/></svg>
+            <div>
+              <div class="social-title">Telegram</div>
+              <div class="mini">NoobieThingZ.org</div>
+            </div>
+          </button>
+          <button class="card social-btn ripple-host" id="btnGithub">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.38-3.37-1.38-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.56 2.35 1.11 2.92.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.35 9.35 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9v2.81c0 .27.18.59.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg>
+            <div>
+              <div class="social-title">GitHub</div>
+              <div class="mini">EROFS-HideAss</div>
+            </div>
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="row-between mb8">
+            <div>
+              <div class="card-title">Updates</div>
+              <div class="mini">Current: <strong id="curVerLbl">v2.1.1</strong> (<span id="curVcLbl">211</span>)</div>
+            </div>
+            <button class="btn btn-pri btn-sm ripple-host" id="btnCheckUpdate">Check Update</button>
+          </div>
+          <div id="updateStatus" class="mini muted mb8">Tap "Check Update" to compare with GitHub releases.</div>
+          <button id="btnDownloadUpdate" class="btn btn-ok full ripple-host hidden mb10">Download Latest ZIP</button>
+
+          <div class="changelog-box">
+            <div class="mini label mb4">What's New — Current (<span id="clCurVer">v2.1.1</span>)</div>
+            <pre id="localChangelog" class="cl-text">Loading...</pre>
+          </div>
+          <div id="remoteClBox" class="changelog-box mt8 hidden">
+            <div class="mini label mb4">What's New — Update (<span id="clNewVer">—</span>)</div>
+            <pre id="remoteChangelog" class="cl-text">—</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="vaultModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Backup Vault Viewer">
+      <div class="modal-sheet">
+        <div class="row-between mb8">
+          <div>
+            <div class="card-title">Vault Contents</div>
+            <div class="mini">/data/adb/EROFS-HideAss/</div>
+          </div>
+          <button class="btn btn-sec btn-sm ripple-host" id="btnCloseVault">Close</button>
+        </div>
+        <div class="mini label mb4">backup_vault/</div>
+        <div id="modalBackupList" class="item-list mb10"></div>
+        <div class="mini label mb4">strong_vault/</div>
+        <div id="modalStrongList" class="item-list mb10"></div>
+        <button class="btn btn-pri full ripple-host" id="btnCopyVaultPath">Copy Backup Path</button>
+      </div>
+    </div>
+
+    <div id="rebootModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Confirm Reboot">
+      <div class="modal-sheet">
+        <div class="card-title mb6">Reboot Device?</div>
+        <p class="muted mb10">Reboot once so early init services and system apps load your new overlay files safely.</p>
+        <div class="btn-row">
+          <button class="btn btn-sec flex-1 ripple-host" id="btnCancelReboot">Cancel</button>
+          <button class="btn btn-danger flex-1 ripple-host" id="btnConfirmReboot">Reboot Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-btn active ripple-host" data-tab="home">
+        <span class="nav-pill">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg>
+        </span>
+        <span>Home</span>
+      </button>
+      <button class="nav-btn ripple-host" data-tab="hide">
+        <span class="nav-pill">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5.5 3.8 10.7 8 12 4.2-1.3 8-6.5 8-12V5l-8-3Z"/><path d="M9 12h6"/></svg>
+        </span>
+        <span>HIDE</span>
+      </button>
+      <button class="nav-btn ripple-host" data-tab="about">
+        <span class="nav-pill">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        </span>
+        <span>ABOUT</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

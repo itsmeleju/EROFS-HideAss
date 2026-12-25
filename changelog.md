@@ -1,5 +1,7 @@
-## v1.1.0
-- Deprecated remove.sh; unified into hide.sh + user-editable hide.txt
-- Moved vaults to /data/adb/EROFS-HideAss/backup_vault/ and strong_vault/
-- Added flashing partition filesystem (EROFS/EXT4/F2FS) & kernel hook diagnostics
-- Real-time hiding via NoMount VFS & Zygisk/ReZygisk with zero /proc/mounts leaks
+## v2.1.1
+- Fixed NoMount v2.4.0 Built-in driver detection (no longer requires `/dev/nomount`; probes `nm version`, `-v`, and `rule list` directly)
+- Fixed file overlays getting stuck on "driver pending" and added NoMount module registration (`nm module load` + `skip_mount`) so staged EROFS rules can appear in NoMount's Modules tab
+- Sped up boot (`service.sh`), sync (`hide.sh` / `action.sh`), and WebUI status polling via cached `nm` queries, single `nm module load` pass, and single-pass `awk` path parsing
+- Hardened leak protection across `/proc/mounts` and `/proc/self/mountinfo` for ReZygisk and isolated detector processes
+- Added WebUI anti-multiclick button locks, spinners, touch ripple, toast notifications, custom reboot modal, upload progress bar, and cleaner text wrapping
+- Added Required Modules download links (NoMount & ReZygisk) and quick setup order in the ABOUT tab
