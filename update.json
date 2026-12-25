@@ -1,6 +1,6 @@
 {
-  "version": "v1.1.0",
-  "versionCode": 110,
-  "zipUrl": "https://github.com/itsmeleju/EROFS-HideAss/releases/latest/download/EROFS-HideAss.zip",
-  "changelog": "https://raw.githubusercontent.com/itsmeleju/EROFS-HideAss/main/changelog.md"
+  "version": "v2.1.1-beta.1",
+  "versionCode": 211,
+  "zipUrl": "https://github.com/itsmeleju/EROFS-HideAss/releases/download/v2.1.1-beta.1/EROFS-HideAss.zip",
+  "changelog": "https://raw.githubusercontent.com/itsmeleju/EROFS-HideAss/testing/changelog.md"
 }
