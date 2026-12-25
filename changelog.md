@@ -1,4 +1,6 @@
-## v2.1.1
+## v2.1.1-beta.1 (Testing Pre-Release)
+> Testing build from the `testing` branch targeting NoMount v2.4.0+ Built-in compatibility.
+
 - Fixed NoMount v2.4.0 Built-in driver detection (no longer requires `/dev/nomount`; probes `nm version`, `-v`, and `rule list` directly)
 - Fixed file overlays getting stuck on "driver pending" and added NoMount module registration (`nm module load` + `skip_mount`) so staged EROFS rules can appear in NoMount's Modules tab
 - Sped up boot (`service.sh`), sync (`hide.sh` / `action.sh`), and WebUI status polling via cached `nm` queries, single `nm module load` pass, and single-pass `awk` path parsing

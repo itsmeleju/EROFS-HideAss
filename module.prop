@@ -1,6 +1,6 @@
 id=EROFS-HideAss
 name=EROFS-HideAss
-version=v2.1.1
+version=v2.1.1-beta.1
 versionCode=211
 author=NoobieThingZ
 description=Fast EROFS & /data path hiding and file overlay powered by NoMount v2.4+ VFS + ReZygisk.
